@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سيدهم — حلول الطباعة | نسخة مقترحة</title>
+<meta name="description" content="سيدهم — حلول الطباعة والأمن، منذ عام 1980. توزيع ودعم تقنيات الطباعة والأوراق المالية والمستندات الآمنة في مصر والشرق الأوسط.">
+<style>
+:root{
+  --red:#E03030;
+  --red-deep:#B92525;
+  --ink:#1A1A1A;
+  --grey:#5E5E5E;
+  --line:#E6E6E6;
+  --paper:#FFFFFF;
+  --tint:#FBF7F6;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:16px;line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.7}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+.lab{
+  display:block;font-size:11px;line-height:1.4;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--grey);margin-bottom:10px;
+}
+
+/* ---------- proposed-version strip ---------- */
+.note{
+  background:var(--ink);color:#fff;
+  font-size:11.5px;line-height:1.7;text-align:center;
+  padding:7px 14px;
+}
+
+/* ---------- header ---------- */
+.site-head{background:var(--paper);border-bottom:1px solid var(--line)}
+.head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px;
+}
+.brand{display:block}
+.brand img{width:160px;height:auto}
+.brand-ar{display:block;margin-top:8px;font-size:13px;line-height:1.5;color:var(--ink)}
+.brand-tag{display:block;font-size:11px;line-height:1.7;color:var(--grey)}
+nav{display:none;gap:24px;align-items:center}
+nav a{
+  font-size:13px;color:var(--grey);line-height:1.6;padding-bottom:3px;
+  border-bottom:1px solid transparent;transition:color .15s,border-color .15s;
+}
+nav a:hover{color:var(--red);border-bottom-color:var(--red)}
+@media (min-width:860px){nav{display:flex}}
+
+/* ---------- hero ---------- */
+.hero{padding:52px 0 46px;border-bottom:1px solid var(--line)}
+.hero .rule{width:34px;height:2px;background:var(--red);margin-bottom:22px}
+.hero h1{
+  font-size:clamp(23px,4.4vw,38px);font-weight:500;
+  line-height:1.7;max-width:860px;
+}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:46px;padding:0 26px;border:1px solid transparent;border-radius:0;
+  font-size:14px;line-height:1.6;transition:background .15s,color .15s,border-color .15s;
+}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-deep)}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);color:var(--red)}
+@media (min-width:768px){
+  .hero{padding:82px 0 72px}
+}
+
+/* ---------- sections ---------- */
+section{padding:52px 0}
+@media (min-width:768px){section{padding:74px 0}}
+.tint{background:var(--tint)}
+.sec-head{margin-bottom:30px}
+.sec-head h2{font-size:clamp(20px,2.6vw,26px)}
+.lead{color:var(--grey);font-size:16.5px;line-height:1.9;max-width:780px}
+
+/* ---------- divisions accordion ---------- */
+.acc{background:var(--paper);border-bottom:1px solid var(--line)}
+.acc:first-child{border-top:1px solid var(--line)}
+.acc-h{
+  display:flex;width:100%;align-items:center;justify-content:space-between;
+  gap:16px;background:none;border:0;padding:18px 18px;cursor:pointer;text-align:start;
+}
+.acc-t{display:block}
+.acc-t .ar{display:block;font-size:16.5px;line-height:1.6;color:var(--ink);transition:color .15s}
+.acc-t .en{
+  display:block;font-size:10.5px;line-height:1.7;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--grey);
+}
+.acc-h:hover .acc-t .ar{color:var(--red)}
+.acc.open .acc-t .ar{color:var(--red)}
+.sign{position:relative;width:14px;height:14px;flex:0 0 14px}
+.sign::before,.sign::after{content:"";position:absolute;background:var(--ink)}
+.sign::before{left:1px;right:1px;top:6px;height:1px}
+.sign::after{top:1px;bottom:1px;left:6px;width:1px;transition:transform .18s}
+.acc.open .sign::after{transform:scaleY(0)}
+.acc.open .sign::before{background:var(--red)}
+.acc-b{display:none;padding:0 18px 24px}
+.acc.open .acc-b{display:block}
+.acc-b p{color:var(--grey);font-size:15.5px;line-height:1.9;max-width:780px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags li{
+  border:1px solid var(--line);background:var(--paper);
+  padding:5px 10px;font-size:12px;line-height:1.6;color:var(--grey);
+}
+
+/* ---------- partner logos ---------- */
+.logos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.logo-card{
+  display:flex;align-items:center;justify-content:center;
+  height:88px;padding:14px 12px;background:var(--paper);border:1px solid var(--line);
+}
+.logo-card img{
+  max-height:40px;width:auto;max-width:100%;object-fit:contain;
+  filter:grayscale(1);opacity:.78;transition:filter .2s,opacity .2s;
+}
+.logo-card:hover img{filter:none;opacity:1}
+@media (min-width:620px){.logos{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media (min-width:960px){.logos{grid-template-columns:repeat(5,1fr)}}
+
+/* ---------- testimonials ---------- */
+.quotes{display:grid;gap:14px}
+.quote{
+  display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+  padding:26px 22px;background:var(--paper);border:1px solid var(--line);
+}
+.quote p{direction:ltr;text-align:left;font-size:15px;line-height:1.7;color:var(--ink)}
+.quote .who{
+  display:block;direction:ltr;text-align:left;
+  font-size:11px;line-height:1.8;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+}
+.quote .role{
+  display:block;direction:ltr;text-align:left;
+  font-size:11px;line-height:1.8;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);
+}
+@media (min-width:860px){.quotes{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;gap:14px}
+.office{padding:26px 22px;background:var(--paper);border:1px solid var(--line)}
+.office h3{font-size:16px;line-height:1.7;margin-bottom:10px}
+.office .addr{color:var(--grey);font-size:15px;line-height:1.9}
+.meta{
+  margin-top:16px;padding-top:16px;border-top:1px solid var(--line);
+  display:grid;gap:6px;
+}
+.meta .lab{margin-bottom:2px}
+.meta a,.meta span{font-size:15px;color:var(--ink)}
+.meta a:hover{color:var(--red)}
+.shared{
+  margin-top:14px;padding:24px 22px;background:var(--paper);border:1px solid var(--line);
+  display:grid;gap:22px;
+}
+.shared .lab{margin-bottom:4px}
+.shared a{font-size:15px;color:var(--ink);direction:ltr;display:inline-block}
+.shared a:hover{color:var(--red)}
+.shared .hours{font-size:15px;color:var(--grey)}
+@media (min-width:820px){
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .shared{grid-template-columns:1fr 1fr;gap:0}
+  .shared>div+div{border-inline-start:1px solid var(--line);padding-inline-start:26px}
+}
+
+/* ---------- footer ---------- */
+.site-foot{border-top:1px solid var(--line);padding:24px 0}
+.foot-in{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px 24px;font-size:12.5px;line-height:1.8;color:var(--grey);
+}
+.foot-in .mark{
+  font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--grey);
+}
+</style>
+</head>
+<body>
+
+<div class="note">نسخة مقترحة من حمزة أحمد — تصميم تجريبي وليس الموقع الرسمي</div>
+
+<header class="site-head" id="top">
+  <div class="wrap head">
+    <a class="brand" href="#top">
+      <img src="https://sidhom.com/wp-content/uploads/2023/01/Logo.png" width="300" height="123" alt="سيدهم — Sidhom">
+      <span class="brand-ar">سيدهم</span>
+      <span class="brand-tag">حلول الطباعة والأمن — منذ عام 1980</span>
+    </a>
+    <nav>
+      <a href="#about">عن الشركة</a>
+      <a href="#divisions">القطاعات</a>
+      <a href="#partners">الشركاء</a>
+      <a href="#clients">عملاؤنا</a>
+      <a href="#contact">اتصل بنا</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="rule" aria-hidden="true"></span>
+      <span class="lab">We print the future</span>
+      <h1>نوزّع وندعم تقنيات الطباعة والأوراق المالية والمستندات الآمنة في مصر والشرق الأوسط.</h1>
+      <div class="hero-btns">
+        <a class="btn btn-red" href="tel:+20224050801">اتصل بنا</a>
+        <a class="btn btn-ghost" href="mailto:customer.service@sidhom.com">راسلنا</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="lab">About the company</span>
+        <h2>عن الشركة</h2>
+      </div>
+      <p class="lead">
+        تأسست سيدهم عام 1980 على يد سمير سيدهم، وهي شركة عائلية متخصصة في حلول الطباعة الآمنة والتغليف، وتغطي سلسلة القيمة كاملة في الطباعة والتغليف وعناصر الأمان، من الأوفست إلى طباعة الأوراق المالية.
+      </p>
+    </div>
+  </section>
+
+  <section id="divisions" class="tint">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="lab">Divisions</span>
+        <h2>قطاعات العمل</h2>
+      </div>
+
+      <div class="acc open">
+        <button class="acc-h" type="button" aria-expanded="true" aria-controls="d1">
+          <span class="acc-t">
+            <span class="ar">الطباعة الأمنية</span>
+            <span class="en">Security Printing</span>
+          </span>
+          <span class="sign" aria-hidden="true"></span>
+        </button>
+        <div class="acc-b" id="d1">
+          <p>شراكات مع قادة عالميين في طباعة الأوراق النقدية والمستندات الآمنة، من التصميم حتى المنتج النهائي.</p>
+          <ul class="tags">
+            <li>Koenig &amp; Bauer Banknote Solutions</li>
+            <li>OVD Kinegram</li>
+            <li>KURZ</li>
+            <li>Parvis</li>
+            <li>Ormag</li>
+            <li>PWPW</li>
+            <li>KOMSCO</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false" aria-controls="d2">
+          <span class="acc-t">
+            <span class="ar">طباعة الأوفست</span>
+            <span class="en">Offset Printing</span>
+          </span>
+          <span class="sign" aria-hidden="true"></span>
+        </button>
+        <div class="acc-b" id="d2">
+          <p>ندعم المراحل الثلاث لسلسلة الأوفست: ما قبل الطباعة، ثم المطبعة، ثم القص واللصق للمنتج النهائي.</p>
+          <ul class="tags">
+            <li>Koenig &amp; Bauer</li>
+            <li>Glunz-Jensen</li>
+            <li>C.P. Bourg</li>
+            <li>Rubbexx</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false" aria-controls="d3">
+          <span class="acc-t">
+            <span class="ar">الطباعة الرقمية</span>
+            <span class="en">Digital Printing</span>
+          </span>
+          <span class="sign" aria-hidden="true"></span>
+        </button>
+        <div class="acc-b" id="d3">
+          <p>حلول طباعة رقمية للإنتاج التجاري والطباعة الصناعية.</p>
+          <ul class="tags">
+            <li>Konica Minolta</li>
+            <li>Koenig &amp; Bauer</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false" aria-controls="d4">
+          <span class="acc-t">
+            <span class="ar">المستهلكات</span>
+            <span class="en">Consumables</span>
+          </span>
+          <span class="sign" aria-hidden="true"></span>
+        </button>
+        <div class="acc-b" id="d4">
+          <p>ألواح ومواد طباعة من كوداك وجرافيك إكسبريس وسبرنت.</p>
+          <ul class="tags">
+            <li>Kodak Sonora</li>
+            <li>Kodak Electra XD</li>
+            <li>GraphiXpress</li>
+            <li>Sprint Graphics</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false" aria-controls="d5">
+          <span class="acc-t">
+            <span class="ar">المتحكمات الآمنة</span>
+            <span class="en">Secure Controllers</span>
+          </span>
+          <span class="sign" aria-hidden="true"></span>
+        </button>
+        <div class="acc-b" id="d5">
+          <p>شريك معتمد لإنفينيون منذ يوليو 2023، في مجالات الدفع والهوية والنقل.</p>
+          <ul class="tags">
+            <li>Infineon</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="partners">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="lab">Partners</span>
+        <h2>شركاؤنا</h2>
+      </div>
+      <div class="logos">
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/07/koenig_bauer.png.webp" alt="Koenig &amp; Bauer" loading="lazy"></div>
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/08/Kodak.jpg.webp" alt="Kodak" loading="lazy"></div>
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/07/c-p-bourg-logo.png.webp" alt="C.P. Bourg" loading="lazy"></div>
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/07/infineonLogo.png.webp" alt="Infineon" loading="lazy"></div>
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/07/Rubbexx.jpg.webp" alt="Rubbexx" loading="lazy"></div>
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/07/glunz-jensen-logo.png.webp" alt="Glunz-Jensen" loading="lazy"></div>
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/07/Sprint-Graphics.jpg.webp" alt="Sprint Graphics" loading="lazy"></div>
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/07/Minolta.png.webp" alt="Konica Minolta" loading="lazy"></div>
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/07/KURZ.png.webp" alt="KURZ" loading="lazy"></div>
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/07/ORMAG.jpg.webp" alt="ORMAG" loading="lazy"></div>
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/07/Parvis.jpg.webp" alt="Parvis" loading="lazy"></div>
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/07/OVD.jpg" alt="OVD Kinegram" loading="lazy"></div>
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/07/PWPW.jpg.webp" alt="PWPW" loading="lazy"></div>
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/08/KOMSCO.png" alt="KOMSCO" loading="lazy"></div>
+        <div class="logo-card"><img src="https://sidhom.com/wp-content/uploads/2024/08/GraphiXpress-Logo.jpg.webp" alt="GraphiXpress" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="clients" class="tint">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="lab">Clients</span>
+        <h2>قالوا عنا</h2>
+      </div>
+      <div class="quotes">
+        <div class="quote">
+          <p>Other than they have a good brands, they have excellent services and after sales</p>
+          <div>
+            <span class="who">CHARBEL ZOGHEIB</span>
+            <span class="role">CEO</span>
+          </div>
+        </div>
+        <div class="quote">
+          <p>Imagine a place where all printing services are available with an excellent and helpful service team. We can't ask for more.</p>
+          <div>
+            <span class="who">AYMAN ABOU EL ELLAH</span>
+            <span class="role">Purchasing Manager</span>
+          </div>
+        </div>
+        <div class="quote">
+          <p>Very high expert team, with an Excellent after-sales team, thanks.</p>
+          <div>
+            <span class="who">MAHMOUD ABD EL AZEEM</span>
+            <span class="role">Technical Section Manager</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="lab">Contact</span>
+        <h2>تواصل معنا</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="office">
+          <h3>المكتب الرئيسي — القاهرة</h3>
+          <p class="addr">24A شارع أنور المفتي، مدينة نصر، القاهرة 11371، مصر</p>
+          <div class="meta">
+            <span class="lab">Phone</span>
+            <a href="tel:+20224050801" dir="ltr">+20 2 2405 0801</a>
+          </div>
+        </div>
+        <div class="office">
+          <h3>مكتب دبي</h3>
+          <p class="addr">Dubai Silicon Oasis, DDP, Building A2, Dubai, United Arab Emirates</p>
+          <div class="meta">
+            <span class="lab">Phone</span>
+            <a href="tel:+971509407237" dir="ltr">+971 509407237</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="shared">
+        <div>
+          <span class="lab">Email</span>
+          <a href="mailto:customer.service@sidhom.com">customer.service@sidhom.com</a>
+        </div>
+        <div>
+          <span class="lab">Working hours</span>
+          <span class="hours">الأحد إلى الخميس، 9 صباحًا حتى 5 مساءً</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span>سيدهم © 2024 — نسخة تجريبية من حمزة أحمد</span>
+    <span class="mark">We print the future</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.acc-h');
+  Array.prototype.forEach.call(buttons, function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.acc');
+      var isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
